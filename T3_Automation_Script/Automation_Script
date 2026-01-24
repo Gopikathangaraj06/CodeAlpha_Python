@@ -1,0 +1,29 @@
+import os
+import shutil
+
+folder_path = r"C:\Users\gopid\Downloads\CODE_ALPHA\T3_Automation_Script"
+
+file_types = {
+    "Images": [".jpg", ".png"],
+    "Documents": [".txt", ".pdf"],
+    "Python": [".py"]
+}
+
+files = os.listdir(folder_path)
+
+for folder in file_types:
+    folder_full_path = os.path.join(folder_path, folder)
+    if not os.path.exists(folder_full_path):
+        os.mkdir(folder_full_path)
+
+for file in files:
+    file_path = os.path.join(folder_path, file)
+
+    if os.path.isfile(file_path):
+        file_ext = os.path.splitext(file)[1]
+
+        for folder, extensions in file_types.items():
+            if file_ext in extensions:
+                shutil.move(file_path, os.path.join(folder_path, folder, file))
+
+print("Automation script is running")
