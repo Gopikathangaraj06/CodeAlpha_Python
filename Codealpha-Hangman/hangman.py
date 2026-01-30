@@ -27,7 +27,6 @@ while "_" in display and lives > 0:
         if secret_word[i] == guess:
             display[i] = guess
             found = True
-
     if not found:
         lives -= 1
         print("❌ Wrong guess!")
