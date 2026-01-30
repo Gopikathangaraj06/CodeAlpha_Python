@@ -17,7 +17,6 @@ while True:
             "quantity": quantity,
             "price": price
         }
-
         print("✅ Stock added successfully!")
 
     elif choice == "2":
