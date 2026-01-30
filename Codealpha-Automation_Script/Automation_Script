@@ -8,7 +8,6 @@ file_types = {
     "Documents": [".txt", ".pdf"],
     "Python": [".py"]
 }
-
 files = os.listdir(folder_path)
 
 for folder in file_types:
